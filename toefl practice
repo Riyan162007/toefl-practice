@@ -1,0 +1,44 @@
+function showSection(section) {
+    document.querySelectorAll('.section').forEach(el => el.classList.add('hidden'));
+    document.getElementById(section).classList.remove('hidden');
+}
+
+function scoreReading() {
+    // Simple scoring: Check if answers match keywords
+    const q1 = document.getElementById('q1').value.toLowerCase();
+    let score = q1.includes('ethiopia') ? 3 : 0; // Out of 3 per question, total ~30
+    document.getElementById('readingScore').textContent = `Score: ${score}/30`;
+}
+
+function scoreListening() {
+    const lq1 = document.getElementById('lq1').value.toLowerCase();
+    let score = lq1.includes('coffee') ? 3 : 0;
+    document.getElementById('listeningScore').textContent = `Score: ${score}/30`;
+}
+
+function scoreSpeaking() {
+    const response = document.getElementById('speakingResponse').value.length;
+    let score = response > 100 ? 25 : 15; // Rough rubric: Length and coherence
+    document.getElementById('speakingScore').textContent = `Score: ${score}/30`;
+}
+
+function scoreWriting() {
+    const response = document.getElementById('writingResponse').value;
+    let score = response.split(' ').length > 200 ? 25 : 15; // Word count proxy
+    document.getElementById('writingScore').textContent = `Score: ${score}/30`;
+}
+
+function startFullTest() {
+    document.getElementById('testContent').classList.remove('hidden');
+    // Add timers here if needed (e.g., setTimeout)
+}
+
+function scoreFullTest() {
+    // Aggregate scores
+    const rScore = parseInt(document.getElementById('readingScore').textContent.split(':')[1].split('/')[0]) || 0;
+    const lScore = parseInt(document.getElementById('listeningScore').textContent.split(':')[1].split('/')[0]) || 0;
+    const sScore = parseInt(document.getElementById('speakingScore').textContent.split(':')[1].split('/')[0]) || 0;
+    const wScore = parseInt(document.getElementById('writingScore').textContent.split(':')[1].split('/')[0]) || 0;
+    const total = rScore + lScore + sScore + wScore;
+    document.getElementById('fullScore').textContent = `Total Score: ${total}/120`;
+}
